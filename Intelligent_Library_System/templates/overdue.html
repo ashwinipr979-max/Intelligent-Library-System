@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Overdue Book Alerts</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f3f8;
+            padding: 25px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #302078;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 13px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #4934a4;
+            color: white;
+        }
+
+        .overdue {
+            color: #d62828;
+            font-weight: bold;
+        }
+
+        .fine {
+            color: #d62828;
+            font-weight: bold;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 15px;
+            background: #4934a4;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Overdue Book Alerts</h1>
+
+<table>
+    <tr>
+        <th>Student ID</th>
+        <th>Student Name</th>
+        <th>Book Title</th>
+        <th>Borrow Date</th>
+        <th>Due Date</th>
+        <th>Late Days</th>
+        <th>Pending Fine</th>
+    </tr>
+
+    {% for record in overdue_books %}
+    <tr>
+        <td>{{ record['student_id'] }}</td>
+        <td>{{ record['student_name'] or 'Unknown' }}</td>
+        <td>{{ record['book_title'] or 'Book deleted' }}</td>
+        <td>{{ record['borrow_date'] }}</td>
+        <td>{{ record['due_date'] }}</td>
+        <td class="overdue">{{ record['late_days'] }}</td>
+        <td class="fine">₹{{ record['pending_fine'] }}</td>
+    </tr>
+    {% else %}
+    <tr>
+        <td colspan="7">No overdue books found!</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+<a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+
+</body>
+</html>

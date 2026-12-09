@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Intelligent Library System</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>📚 Intelligent Library Management System</h1>
+    <p>Smart Library for Smart Learning</p>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/books">Books</a>
+    <a href="/students">Students</a>
+</nav>
+
+<div class="container">
+    <h2>Welcome to Our Digital Library</h2>
+
+    <p>Manage books, students and library resources easily.</p>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Book Management</h3>
+            <p>View and manage books.</p>
+            <a href="/books">View Books</a>
+        </div>
+
+        <div class="card">
+            <h3>Student Management</h3>
+            <p>Manage student details.</p>
+            <a href="/students">View Students</a>
+        </div>
+
+        <div class="card">
+            <h3>Dashboard</h3>
+            <p>View library information.</p>
+            <a href="/dashboard">Open Dashboard</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

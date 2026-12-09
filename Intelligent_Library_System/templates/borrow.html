@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Borrow Book</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Borrow Book</h1>
+
+    <form method="POST">
+        <h3>Book ID: {{ book_id }}</h3>
+
+        <label>Student ID:</label>
+        <input type="number" name="student_id" required>
+
+        <button type="submit">Borrow Book</button>
+    </form>
+
+    <a href="/books">Back to Books</a>
+
+</body>
+</html>

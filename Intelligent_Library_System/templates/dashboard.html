@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Library Dashboard</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f3f9;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #302078, #6554c0);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin-bottom: 8px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .card h3 {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .card h2 {
+            font-size: 30px;
+            color: #4934a4;
+        }
+
+        .notification-card {
+            border: 2px solid #ff9800;
+        }
+
+        .notification-card h2 {
+            color: #e67e00;
+        }
+
+        .notification-button {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 15px;
+            background: #4934a4;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            margin-top: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .section h2 {
+            margin-bottom: 20px;
+            color: #302078;
+        }
+
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 15px;
+        }
+
+        .menu a {
+            text-decoration: none;
+            background: #4934a4;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .menu a:hover {
+            background: #302078;
+            transform: translateY(-3px);
+        }
+
+        .chart-container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            background: #302078;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Intelligent Library Management System</h1>
+    <p>Library Admin Dashboard</p>
+</header>
+
+<div class="container">
+
+    <!-- STATISTICS -->
+    <div class="stats">
+
+        <div class="card">
+            <h3>Total Book Titles</h3>
+            <h2>{{ total_books }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Students</h3>
+            <h2>{{ total_students }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Available Copies</h3>
+            <h2>{{ available_books }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Currently Borrowed</h3>
+            <h2>{{ borrowed_books }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Fines Assessed</h3>
+            <h2>₹{{ total_fines }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Overdue Books</h3>
+            <h2>{{ overdue_books }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Returned Books</h3>
+            <h2>{{ returned_books }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Pending Fines</h3>
+            <h2>₹{{ pending_fines }}</h2>
+        </div>
+
+        <!-- NOTIFICATION COUNTER -->
+        <div class="card notification-card">
+            <h3>Notifications</h3>
+
+            <h2>{{ notification_count }}</h2>
+
+            <a class="notification-button"
+               href="{{ url_for('notifications') }}">
+                View Notifications
+            </a>
+        </div>
+
+    </div>
+
+    <!-- CHART -->
+    <div class="section">
+        <h2>Library Statistics</h2>
+
+        <div class="chart-container">
+            <canvas id="libraryChart"></canvas>
+        </div>
+    </div>
+
+    <!-- MANAGEMENT MENU -->
+    <div class="section">
+        <h2>Library Management</h2>
+
+        <div class="menu">
+
+            <a href="{{ url_for('books') }}">
+                Manage Books
+            </a>
+
+            <a href="{{ url_for('students') }}">
+                Manage Students
+            </a>
+
+            <a href="{{ url_for('add_book') }}">
+                Add New Book
+            </a>
+
+            <a href="{{ url_for('add_student') }}">
+                Add New Student
+            </a>
+
+            <a href="{{ url_for('recommend') }}">
+                Book Recommendations
+            </a>
+
+            <a href="{{ url_for('history') }}">
+                Borrowing History
+            </a>
+
+            <a href="{{ url_for('overdue') }}">
+                Overdue Books
+            </a>
+
+            <a href="{{ url_for('notifications') }}">
+                Notifications
+            </a>
+
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <p>Intelligent Library Management System | 2026</p>
+</footer>
+
+<!-- CHART SCRIPT -->
+<script>
+    const ctx = document.getElementById('libraryChart');
+
+    new Chart(ctx, {
+        type: 'bar',
+
+        data: {
+            labels: [
+                'Book Titles',
+                'Students',
+                'Available',
+                'Borrowed',
+                'Returned',
+                'Overdue'
+            ],
+
+            datasets: [{
+                label: 'Library Statistics',
+
+                data: [
+                    {{ total_books }},
+                    {{ total_students }},
+                    {{ available_books }},
+                    {{ borrowed_books }},
+                    {{ returned_books }},
+                    {{ overdue_books }}
+                ],
+
+                backgroundColor: [
+                    '#4934a4',
+                    '#6554c0',
+                    '#28a745',
+                    '#ff9800',
+                    '#2196f3',
+                    '#e53935'
+                ],
+
+                borderRadius: 6
+            }]
+        },
+
+        options: {
+            responsive: true,
+
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    }
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

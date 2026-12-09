@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fine Management</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f3f8;
+            margin: 0;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #ccc;
+        }
+
+        h1 {
+            text-align: center;
+            color: #39256b;
+        }
+
+        .total {
+            background: #eee8ff;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            color: #39256b;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #39256b;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f7f5fc;
+        }
+
+        .pay {
+            background: #16834a;
+            color: white;
+            padding: 8px 12px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .paid-info {
+            color: #777;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            background: #39256b;
+            color: white;
+            padding: 10px 18px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Fine Management</h1>
+
+    <div class="total">
+        Total Fine: ₹{{ "%.2f"|format(total_fines) }}
+    </div>
+
+    <table>
+        <tr>
+            <th>Record ID</th>
+            <th>Student ID</th>
+            <th>Student Name</th>
+            <th>Book ID</th>
+            <th>Book Title</th>
+            <th>Due Date</th>
+            <th>Status</th>
+            <th>Fine</th>
+            <th>Payment</th>
+        </tr>
+
+        {% for fine in fines %}
+        <tr>
+            <td>{{ fine.id }}</td>
+            <td>{{ fine.student_id }}</td>
+            <td>{{ fine.student_name or 'N/A' }}</td>
+            <td>{{ fine.book_id }}</td>
+            <td>{{ fine.book_title or 'N/A' }}</td>
+            <td>{{ fine.due_date }}</td>
+            <td>{{ fine.return_status }}</td>
+            <td>₹{{ "%.2f"|format(fine.fine) }}</td>
+            <td>
+                {% if fine.return_status == 'Returned' and fine.fine > 0 %}
+                    <a class="pay"
+                       href="{{ url_for('pay_fine', record_id=fine.id) }}">
+                        Pay Fine
+                    </a>
+                {% else %}
+                    <span class="paid-info">Not available</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="9">No fine records found.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a class="back" href="{{ url_for('dashboard') }}">
+        Back to Dashboard
+    </a>
+
+    <a class="back" href="{{ url_for('payment_history') }}">
+        Payment History
+    </a>
+
+</div>
+</body>
+</html>

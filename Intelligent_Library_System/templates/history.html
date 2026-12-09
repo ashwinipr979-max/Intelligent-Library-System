@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Borrowing History</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f3f8;
+            padding: 25px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #4934a4;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f5f5fa;
+        }
+
+        .borrowed {
+            color: #d97706;
+            font-weight: bold;
+        }
+
+        .returned {
+            color: green;
+            font-weight: bold;
+        }
+
+        button {
+            background: #4934a4;
+            color: white;
+            border: none;
+            padding: 9px 13px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #302078;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            background: #333;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+
+        .fine {
+            color: #d62828;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Borrowing History</h1>
+
+    <table>
+        <tr>
+            <th>Record ID</th>
+            <th>Student ID</th>
+            <th>Student Name</th>
+            <th>Book ID</th>
+            <th>Book Title</th>
+            <th>Borrow Date</th>
+            <th>Due Date</th>
+            <th>Return Date</th>
+            <th>Fine (₹)</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        {% for record in history %}
+        <tr>
+            <td>{{ record['id'] }}</td>
+            <td>{{ record['student_id'] }}</td>
+            <td>{{ record['student_name'] or 'Unknown' }}</td>
+            <td>{{ record['book_id'] }}</td>
+            <td>{{ record['book_title'] or 'Book deleted' }}</td>
+            <td>{{ record['borrow_date'] }}</td>
+            <td>{{ record['due_date'] or 'Not set' }}</td>
+            <td>{{ record['return_date'] or '-' }}</td>
+
+            <td class="fine">
+                ₹{{ record['fine_amount'] or 0 }}
+            </td>
+
+            <td>
+                {% if record['return_status'] == 'Borrowed' %}
+                    <span class="borrowed">Borrowed</span>
+                {% else %}
+                    <span class="returned">Returned</span>
+                {% endif %}
+            </td>
+
+            <td>
+                {% if record['return_status'] == 'Borrowed' %}
+                    <form action="{{ url_for('return_book', record_id=record['id']) }}"
+                          method="POST"
+                          onsubmit="return confirm('Are you sure you want to return this book?');">
+
+                        <button type="submit">Return Book</button>
+                    </form>
+                {% else %}
+                    Completed
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <a href="{{ url_for('dashboard') }}" class="back">
+        Back to Dashboard
+    </a>
+
+</body>
+</html>

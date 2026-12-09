@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library Notifications</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f3f8;
+            padding: 25px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #302078;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .notification {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 6px solid #e53935;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .warning {
+            border-left-color: #ff9800;
+        }
+
+        .notification h3 {
+            color: #302078;
+        }
+
+        .notification p {
+            color: #444;
+        }
+
+        .empty {
+            text-align: center;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 18px;
+            background: #4934a4;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Library Notifications</h1>
+
+    {% for notification in notifications %}
+
+        <div class="notification
+            {% if notification['type'] == 'Due Soon' %}warning{% endif %}">
+
+            <h3>{{ notification['type'] }}</h3>
+
+            <p>
+                <strong>Student:</strong>
+                {{ notification['student_name'] }}
+            </p>
+
+            <p>
+                <strong>Book:</strong>
+                {{ notification['book_title'] }}
+            </p>
+
+            <p>
+                <strong>Due Date:</strong>
+                {{ notification['due_date'] }}
+            </p>
+
+            <p>
+                <strong>Message:</strong>
+                {{ notification['message'] }}
+            </p>
+
+        </div>
+
+    {% else %}
+
+        <div class="empty">
+            <h3>No Notifications!</h3>
+            <p>There are no upcoming due dates or overdue books.</p>
+        </div>
+
+    {% endfor %}
+
+    <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>
